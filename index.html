@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный чек-лист команды 1 для предварительной оценки экологического риска временной выгрузки топлива.">
+  <meta name="theme-color" content="#102a39">
+  <title>Чек-лист предварительной оценки экологического риска временной выгрузки топлива</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="sources.js"></script>
+  <script defer src="questions.js"></script>
+  <script defer src="rules.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="assets/mark.svg" alt="" width="38" height="38">
+        <span class="brand-text"><strong>Экориск</strong><small>Проект команды 1</small></span>
+      </a>
+      <a class="header-link" id="header-sources" href="#sources">Методика и источники</a>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="page-title">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Морская экологическая безопасность</p>
+        <h1 id="page-title">Чек-лист предварительной оценки экологического риска</h1>
+        <p class="lead">Временная выгрузка топлива</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/coast.webp" alt="" width="1300" height="460" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <main class="main shell" id="main" tabindex="-1">
+    <aside class="notice" aria-label="Область применения">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <div>
+        <strong>Учебная предварительная оценка</strong>
+        <p>Результат помогает подготовить проверки для обсуждения с экспертом. Он не заменяет нормативную оценку и не даёт разрешения на выгрузку.</p>
+      </div>
+    </aside>
+
+    <noscript><div class="notice">Для прохождения чек-листа включите JavaScript в браузере.</div></noscript>
+    <p class="notice" id="startup-error" role="alert" hidden>Не удалось загрузить чек-лист. Проверьте, что все файлы из архива распакованы в одну папку, и заново откройте index.html.</p>
+
+    <div class="workspace" id="workspace" hidden>
+      <section class="workflow panel" id="workflow" aria-labelledby="workflow-title">
+        <div class="workflow-head">
+          <div class="workflow-title">
+            <h2 id="workflow-title">Оценка варианта</h2>
+            <span class="progress-caption" id="progress-caption" role="status"></span>
+          </div>
+          <progress id="progress" max="11" value="0" aria-label="Ответы на вопросы"></progress>
+        </div>
+
+        <form id="checklist" novalidate>
+          <div class="workflow-body">
+            <div class="question-section" id="question"></div>
+            <details class="variant-details" id="variant-details">
+              <summary>Сведения о варианте <small>необязательно</small></summary>
+              <div class="field-grid">
+                <label class="field">Район или идентификатор <input id="area" name="area" maxlength="120" type="text"></label>
+                <label class="field">Название варианта <input id="variant" name="variant" maxlength="100" type="text"></label>
+                <label class="field">Дата оценки <input id="date" name="date" type="date"></label>
+                <label class="field field-wide">Описание варианта <textarea id="description" name="description" rows="2" maxlength="500" placeholder="Например, площадка и предполагаемый период выгрузки"></textarea></label>
+              </div>
+            </details>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </div>
+          <div class="workflow-actions">
+            <button class="button button-secondary" type="button" id="back">Назад</button>
+            <button class="button button-primary" type="submit" id="next">Далее</button>
+          </div>
+        </form>
+        <div class="workflow-footer">
+          <p class="storage-note" id="storage-note" role="status"></p>
+          <button class="button button-quiet" id="reset-draft" type="button">Сбросить</button>
+        </div>
+      </section>
+
+      <aside class="sidebar" id="sidebar" aria-label="Навигация по чек-листу">
+        <section class="sidebar-card panel" aria-labelledby="steps-title">
+          <h2 id="steps-title">Этапы чек-листа</h2>
+          <nav aria-labelledby="steps-title">
+            <ol class="step-list" id="step-list"></ol>
+          </nav>
+        </section>
+      </aside>
+
+      <section class="report panel" id="report" aria-labelledby="report-title" hidden>
+        <div class="report-header">
+          <p class="print-only">Команда 1. Чек-лист предварительной оценки экологического риска временной выгрузки топлива.</p>
+          <div>
+            <p class="step-kicker">Шаг 12 · Итог</p>
+            <h2 id="report-title" tabindex="-1">Результат предварительной оценки</h2>
+            <p>Отчёт по ответам для одного варианта выгрузки. Перед практическим применением согласуйте логику чек-листа с экспертом.</p>
+          </div>
+          <button class="button button-primary" type="button" id="print-report">Печать / PDF</button>
+        </div>
+        <p class="print-only">Учебная предварительная оценка. Не заменяет нормативную оценку и не даёт разрешения на выгрузку.</p>
+        <div id="report-content"></div>
+        <div class="report-actions">
+          <button class="button button-secondary" type="button" id="edit-report">Изменить ответы</button>
+          <button class="button button-secondary" type="button" id="add-comparison">Сравнить с другим вариантом</button>
+          <button class="button button-quiet" type="button" id="reset-report">Новая оценка</button>
+        </div>
+      </section>
+    </div>
+
+    <details class="sources panel" id="sources">
+      <summary><span>Методика и источники</span><small>Основания для вопросов и границы применения</small></summary>
+      <div class="sources-body">
+        <p>Темы взяты из контрольных точек команды 1 и списка исходных вопросов. Категории результата и рекомендации относятся к учебному прототипу. Научную логику и правила выделения факторов предстоит согласовать с экспертом.</p>
+        <p id="project-responsibilities">По плану КТ3 за вопросы и пояснения отвечают Никульшина Е. Е. и Лазовой Е. Е., за правила выделения факторов совместно с экспертом — Михайлов В. С. и Никульшина Е. Е.</p>
+        <ul class="source-list" id="source-list"></ul>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><strong>Команда 1</strong><span>Учебный проект по экологической безопасности</span></div>
+  </footer>
+</body>
+</html>
